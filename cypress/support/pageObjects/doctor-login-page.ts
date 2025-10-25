@@ -1,7 +1,8 @@
+import { loginSelectors } from '../selectors/loginSelectors';
 export class DoctorLoginPage {
 
 	get emailInput() {
-		return cy.get('input[type="email"]');
+		return cy.get(loginSelectors.emailInput);
 	}
 
 	get passwordInput() {
@@ -21,7 +22,7 @@ export class DoctorLoginPage {
 	}
 
 	fillEmail(email: string) {
-		this.emailInput.type(email);
+		cy.get(loginSelectors.emailInput).type(email);
 	}
 
 	fillPassword(password: string) {

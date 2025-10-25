@@ -7,6 +7,16 @@ Given('the doctor is on the signup page', () => {
 	doctorSignupPage.visit();
 });
 
+When("on click in signup butoon and save email in {string} ans password in {string}", (email: string, password: string) => {
+	
+	cy.get('input[type="email"]').then((emailInput) => {
+		cy.wrap(emailInput).as('emailInput');
+	});
+	cy.get('input[type="password"]').then((passwordInput) => {
+		cy.wrap(passwordInput).as('passwordInput');
+		
+		cy.get('button[type="submit"]').click();
+	});
 When("the doctor enters email {string} and password {string} and confirm password {string}", (email: string, password: string, confirmPassword: string) => {
 	doctorSignupPage.fillEmail(email);
 	doctorSignupPage.fillPassword(password);
